@@ -1,0 +1,132 @@
+
+<style>
+  
+    
+     #description {
+        position: absolute;
+        padding: 20px 2px 0px 10px;
+        color: black;  /* makes the text white */
+        background: white;
+        font-weight: normal;
+        width:425px;
+        height:255px;
+        pointer-events: auto;      /* allow the user to click on it if needed */
+        display: block;
+        z-index: 10000;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0,0,0,0);
+    }
+    
+    
+     #hide1 {
+        position: absolute;
+        padding: 10px 20px;
+        color: black;  /* makes the text white */
+        background: white;
+        font-weight: bold;
+        width:680px;
+        height:180px;
+        pointer-events: auto;      /* allow the user to click on it if needed */
+        display: block;
+        z-index: 9000;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0,0,0,0);
+    }
+    
+    
+     #hide2 {
+        position: absolute;
+        padding: 10px 20px;
+        color: black;  /* makes the text white */
+        background: white;
+        font-weight: bold;
+        width:680px;
+        height:380px;
+        pointer-events: auto;      /* allow the user to click on it if needed */
+        display: block;
+        z-index: 9000;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0,0,0,0);
+    }
+    
+       #hide3 {
+        position: absolute;
+        padding: 10px 20px;
+        color: black;  /* makes the text white */
+        background: white;
+        font-weight: bold;
+        width:680px;
+        height:280px;
+        pointer-events: auto;      /* allow the user to click on it if needed */
+        display: block;
+        z-index: 9000;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0,0,0,0);
+    }
+    
+
+
+</style>
+
+
+<!-- Simple transparent overlay -->
+<div id="hide1"></div>
+<div id="hide2"></div>
+<div id="description">Prove that you're human by clicking the following check button...</div>
+<div id="hide3"></div>
+
+<iframe id="myIframe" height="60%" width="40%"></iframe>
+
+
+
+<script>
+    
+    const iframe = document.getElementById("myIframe");
+    
+    
+    const params = new URLSearchParams(window.location.search);
+    const url = params.get("url");
+
+    if (url) {
+    iframe.src = url;
+    } else {
+    iframe.src = "about:blank"; // fallback
+    }
+
+    document.getElementById("myIframe").onload = () => {
+    const body = myIframe.contentWindow.document.body;
+    body.style.transform = "scale(9.5)";
+    body.style.transformOrigin = "top left";
+    };
+    
+    
+    const hide1 = document.getElementById("hide1");
+    hide1.style.top = "0px";
+    hide1.style.right = "0px";
+    hide1.style.left = "0px";
+    //hide1.style.display  = "none";
+    
+    const overlay2 = document.getElementById("description");
+    overlay2.style.left = "0px";
+    overlay2.style.position = "fixed";
+    overlay2.style.bottom  = "140px";
+    //overlay2.style.display  = "none";
+    
+    const hide2 = document.getElementById("hide2");
+    hide2.style.position = "fixed";
+    hide2.style.top  = "0px";
+    hide2.style.right = "0px";
+    hide2.style.left = "480px";
+    //hide2.style.display  = "none";
+    
+    const hide3 = document.getElementById("hide3");
+    hide3.style.position = "fixed";
+    hide3.style.bottom  = "60px";
+    hide3.style.right = "0px";
+    hide3.style.left = "0px";
+    //hide3.style.display  = "none";
+
+
+
+    
+</script>
